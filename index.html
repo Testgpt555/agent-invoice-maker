@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invoice Generator</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<header class="app-header no-print">
+  <h1>Invoice Generator</h1>
+  <div class="toolbar">
+    <button id="btn-print" type="button">Print / Save PDF</button>
+    <button id="btn-save" type="button">Save JSON</button>
+    <button id="btn-load" type="button">Load JSON</button>
+    <input id="file-load" type="file" accept="application/json,.json" hidden>
+    <button id="btn-new" type="button">New Invoice</button>
+  </div>
+</header>
+
+<main class="page">
+  <section class="invoice" id="invoice">
+    <div class="invoice-top">
+      <div class="brand">
+        <div class="logo-box" id="logo-box">
+          <img id="logo-img" alt="Company logo" hidden>
+          <span id="logo-placeholder">Logo</span>
+        </div>
+        <label class="upload-label no-print" for="logo-input">Upload logo</label>
+        <input id="logo-input" type="file" accept="image/*" hidden>
+        <button id="btn-remove-logo" class="link-btn no-print" type="button" hidden>Remove logo</button>
+        <div class="field">
+          <label for="from-name">From</label>
+          <input id="from-name" type="text" placeholder="Your business name">
+        </div>
+        <div class="field">
+          <label for="from-details">Address / contact</label>
+          <textarea id="from-details" rows="3" placeholder="Street, city, email, phone"></textarea>
+        </div>
+      </div>
+      <div class="meta">
+        <h2>INVOICE</h2>
+        <div class="field">
+          <label for="invoice-number">Invoice #</label>
+          <input id="invoice-number" type="text">
+        </div>
+        <div class="field">
+          <label for="invoice-date">Date</label>
+          <input id="invoice-date" type="date">
+        </div>
+        <div class="field">
+          <label for="due-date">Due date</label>
+          <input id="due-date" type="date">
+        </div>
+      </div>
+    </div>
+
+    <div class="bill-to">
+      <h3>Bill to</h3>
+      <div class="field">
+        <label for="client-name">Client name</label>
+        <input id="client-name" type="text" placeholder="Client or company">
+      </div>
+      <div class="field">
+        <label for="client-details">Address / contact</label>
+        <textarea id="client-details" rows="3" placeholder="Street, city, email"></textarea>
+      </div>
+    </div>
+
+    <table class="items">
+      <thead>
+        <tr>
+          <th class="col-desc">Description</th>
+          <th class="col-qty">Qty</th>
+          <th class="col-price">Unit price</th>
+          <th class="col-amount">Amount</th>
+          <th class="col-actions no-print"></th>
+        </tr>
+      </thead>
+      <tbody id="items-body"></tbody>
+    </table>
+    <button id="btn-add-item" class="no-print" type="button">+ Add line item</button>
+
+    <div class="totals">
+      <div class="totals-row">
+        <span>Subtotal</span>
+        <span id="subtotal">0.00</span>
+      </div>
+      <div class="totals-row">
+        <label for="tax-rate">Tax rate (%)</label>
+        <input id="tax-rate" type="number" min="0" step="0.01" value="0">
+      </div>
+      <div class="totals-row">
+        <span>Tax</span>
+        <span id="tax-amount">0.00</span>
+      </div>
+      <div class="totals-row grand">
+        <span>Total</span>
+        <span id="total">0.00</span>
+      </div>
+    </div>
+
+    <div class="notes">
+      <label for="notes">Notes</label>
+      <textarea id="notes" rows="3" placeholder="Payment terms, thank you note"></textarea>
+    </div>
+  </section>
+</main>
+
+<script src="assets/logic.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
